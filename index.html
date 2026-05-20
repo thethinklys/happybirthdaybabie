@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Kashundiii 🌟</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+
+    .bg {
+      position: fixed; inset: 0;
+      background-image: url('bg-blurred.png');
+      background-size: cover; background-position: center;
+      z-index: 0;
+    }
+
+
+    .page {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 1;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .page.hidden { opacity: 0; pointer-events: none; transform: scale(0.97); }
+
+    #page1 .card {
+      position: relative;
+      width: min(900px, 92vw);
+      aspect-ratio: 16 / 9;
+      background: rgba(8, 18, 50, 0.88);
+      border-radius: 18px;
+      border: 1.5px solid rgba(160, 140, 90, 0.25);
+      box-shadow:
+        0 0 0 1px rgba(80,120,200,0.15),
+        0 0 60px rgba(20,60,160,0.5),
+        inset 0 0 80px rgba(10,25,80,0.6);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      overflow: hidden; padding: 4% 8%;
+    }
+    #page1 .card::before {
+      content: ''; position: absolute; inset: 0; border-radius: 18px;
+      background: linear-gradient(135deg,rgba(100,150,255,0.06) 0%,transparent 40%,transparent 60%,rgba(100,150,255,0.04) 100%);
+      pointer-events: none;
+    }
+
+    .text-kashundi {
+      width: min(520px, 75%); height: auto; object-fit: contain;
+      mix-blend-mode: screen;
+      animation: fadeSlideDown 0.9s cubic-bezier(0.16,1,0.3,1) both;
+      animation-delay: 0.1s; margin-bottom: -1%;
+    }
+    .text-hb {
+      width: min(580px, 80%); height: auto; object-fit: contain;
+      mix-blend-mode: screen;
+      animation: fadeSlideDown 0.9s cubic-bezier(0.16,1,0.3,1) both;
+      animation-delay: 0.25s; margin-bottom: 3%;
+    }
+
+    .gem-wrap {
+      position: relative;
+      width: min(110px,14vw); height: min(110px,14vw);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 4%;
+      animation: fadeScaleUp 1s cubic-bezier(0.16,1,0.3,1) both;
+      animation-delay: 0.45s;
+    }
+    .gem-wrap::before {
+      content: ''; position: absolute; inset: -20%;
+      background: radial-gradient(circle,rgba(140,190,255,0.25) 0%,transparent 65%);
+      border-radius: 50%;
+      animation: gemPulse 3s ease-in-out infinite;
+    }
+    .gem-icon {
+      width: 100%; height: 100%; object-fit: contain;
+      filter: drop-shadow(0 0 18px rgba(150,200,255,0.7));
+      animation: gemFloat 4s ease-in-out infinite;
+    }
+
+    .text-waiting {
+      width: min(560px, 78%); height: auto; object-fit: contain;
+      mix-blend-mode: screen;
+      margin-bottom: 5%;
+      animation: fadeSlideUp 0.9s cubic-bezier(0.16,1,0.3,1) both;
+      animation-delay: 0.65s;
+    }
+
+    .btn-wish {
+      position: relative; cursor: pointer;
+      border: none; outline: none; background: none; padding: 0;
+      animation: fadeSlideUp 0.9s cubic-bezier(0.16,1,0.3,1) both;
+      animation-delay: 0.85s;
+    }
+    .btn-wish-inner {
+      display: flex; align-items: center; justify-content: center;
+      width: min(260px, 35vw); height: min(58px, 7.5vw);
+      background: linear-gradient(180deg,#f5f0e8 0%,#e8dfc8 50%,#d4c9a8 100%);
+      border-radius: 999px;
+      border: 2px solid rgba(200,180,120,0.8);
+      box-shadow: 0 0 0 1px rgba(255,255,200,0.15),0 4px 20px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.6);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+    .btn-wish:hover .btn-wish-inner {
+      transform: scale(1.04);
+      box-shadow: 0 0 0 1px rgba(255,255,200,0.3),0 6px 28px rgba(0,0,0,0.5),0 0 20px rgba(220,190,100,0.4),inset 0 1px 0 rgba(255,255,255,0.6);
+      filter: brightness(1.05);
+    }
+    .btn-wish:active .btn-wish-inner { transform: scale(0.97); }
+    .btn-wish-text {
+      width: 65%; height: auto; object-fit: contain;
+      mix-blend-mode: multiply; opacity: 0.85;
+    }
+
+    @keyframes fadeSlideDown { from{opacity:0;transform:translateY(-18px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeSlideUp   { from{opacity:0;transform:translateY(14px)}  to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeScaleUp   { from{opacity:0;transform:scale(0.7)}        to{opacity:1;transform:scale(1)} }
+    @keyframes gemFloat { 0%,100%{transform:translateY(0)rotate(0)} 33%{transform:translateY(-8px)rotate(3deg)} 66%{transform:translateY(-4px)rotate(-2deg)} }
+    @keyframes gemPulse { 0%,100%{opacity:0.5;transform:scale(1)} 50%{opacity:1;transform:scale(1.15)} }
+    .sparkle {
+      position:absolute; width:4px; height:4px; border-radius:50%; background:#fff; pointer-events:none;
+      animation:sparkleFade 1.8s ease-in-out infinite;
+    }
+    @keyframes sparkleFade {
+      0%{opacity:0;transform:scale(0) translate(0,0)}
+      50%{opacity:1;transform:scale(1) translate(var(--tx),var(--ty))}
+      100%{opacity:0;transform:scale(0) translate(calc(var(--tx)*1.8),calc(var(--ty)*1.8))}
+    }
+    .particle {
+      position:absolute; width:4px; height:4px; border-radius:50%;
+      background:white; opacity:0.5;
+      animation: floatParticles linear infinite;
+    }
+    @keyframes floatParticles {
+      from { transform:translateY(0px); }
+      to   { transform:translateY(-100vh); }
+    }
+
+    #page2 { z-index: 2; }
+
+    .wish-outer {
+      position: relative;
+      width: min(1100px, 96vw);
+      height: min(640px, 90vh);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .wish-scene-bg {
+      position: absolute; inset: 0;
+      background-image: url('page2-inner-bg.png');
+      background-size: cover; background-position: center;
+      border-radius: 18px;
+    }
+
+    .wish-topbar {
+      position: absolute; top: 0; left: 0; right: 0;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 18px;
+      z-index: 10;
+    }
+
+    .banner-tab {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      background: rgba(240,235,220,0.92);
+      border: 1.5px solid rgba(180,160,100,0.6);
+      border-radius: 10px;
+      padding: 10px 14px;
+      padding-bottom: 20px;
+      height: 35px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .banner-tab img { width: 44px; height: 44px; object-fit: contain; }
+
+    .currency-cluster {
+      margin-left: auto;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .currency-pill {
+      display: flex; align-items: center; gap: 4px;
+      background: rgba(83,106,124,0.5);
+      border: 1px solid rgba(180,160,100,0.5);
+      border-radius: 999px;
+      padding: 4px 8px 4px 6px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.2);
+    }
+    .currency-pill img.pill-icon { width: 22px; height: 22px; object-fit: contain; }
+    .currency-pill img.pill-text { height: 16px; object-fit: contain; }
+    .currency-pill img.pill-plus { width: 18px; height: 18px; object-fit: contain; }
+    .currency-pill img.pill-inf  { height: 14px; object-fit: contain; }
+
+    .wish-content {
+      position: absolute;
+      top: 70px; left: 50px; right: 50px; bottom: 56px;
+      display: flex;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .wish-content-bg {
+      position: absolute; inset: 0;
+      background-image: url('event-wish-bg.png');
+      background-size: cover; background-position: center;
+      z-index: 0;
+      border-radius: 14px 14px 14px 14px;
+    }
+
+    .wish-left {
+      width: 52%;
+      display: flex; flex-direction: column;
+      padding: clamp(14px,2vw,28px) clamp(16px,2.5vw,36px);
+      justify-content: flex-start;
+      position: relative; z-index: 1;
+    }
+
+    .event-pill {
+      display: inline-flex; align-items: center;
+      background: #d4522a;
+      border-radius: 999px;
+      padding: 4px 14px;
+      margin-bottom: clamp(8px,1.2vw,14px);
+      align-self: flex-start;
+    }
+    .event-pill img { height: clamp(12px,1.4vw,17px); object-fit: contain; mix-blend-mode:screen; }
+
+    .banner-title-text {
+      display: block;
+      margin-bottom: 2px;
+    }
+    .banner-title-text img {
+      height: clamp(28px,3.8vw,52px); object-fit: contain; mix-blend-mode:multiply;
+    }
+
+    .banner-subtitle-text img {
+      height: clamp(22px,3vw,42px); object-fit: contain;
+      margin-bottom: clamp(10px,1.5vw,20px);
+    }
+
+    .prob-label img {
+      height: clamp(13px,1.6vw,22px); object-fit: contain; mix-blend-mode:multiply;
+      margin-bottom: clamp(6px,0.8vw,10px);
+    }
+
+    .info-box {
+      background: rgba(210, 80, 40, 0.888);
+      border: 1.5px solid rgba(210, 80, 40, 0.821);
+      border-radius: 8px;
+      padding: clamp(8px,1vw,14px) clamp(10px,1.2vw,16px);
+      max-width: 340px;
+    }
+    .info-box img {
+      width: 100%; object-fit: contain;
+    }
+
+    .wish-right {
+      width: 48%;
+      position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .banner-art-wrap {
+      position: relative;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      width: 100%; height: 100%;
+    }
+
+    .banner-art-img {
+      height: 200px;
+      width: 200px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 30px rgba(0,0,0,0.25));
+    }
+
+    .nameplate {
+      position: absolute;
+      bottom: 130px;
+      left: 50%; transform: translateX(-50%);
+      background: rgba(30, 30, 30, 0.526);
+      border-radius: 6px;
+      padding: clamp(5px,0.7vw,9px) clamp(14px,2vw,26px);
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      min-width: clamp(180px,22vw,290px);
+      backdrop-filter: blur(4px);
+    }
+    .nameplate img.nameplate-name {
+      height: clamp(16px,2vw,26px); object-fit: contain; mix-blend-mode:screen;
+    }
+    .nameplate .stars-row {
+      display: flex; gap: 3px; align-items: center;
+    }
+    .nameplate .stars-row img {
+      width: clamp(12px,1.4vw,18px); height: auto; object-fit: contain;
+    }
+
+    .art-placeholder {
+      width: 70%; aspect-ratio: 3/4;
+      border: 2px dashed rgba(100,80,40,0.4);
+      border-radius: 12px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 8px; color: rgba(100,80,40,0.6);
+      font-family: Georgia, serif; font-size: 12px; text-align: center; padding: 16px;
+      background: rgba(240,235,220,0.15);
+    }
+
+    .wish-buttons {
+      position: absolute;
+      bottom: 0; right: 0;
+      display: flex; align-items: center; gap: clamp(8px,1.2vw,16px);
+      padding: clamp(8px,1vw,14px) clamp(14px,2vw,28px);
+      z-index: 10;
+    }
+
+    .wish-btn {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2px;
+      background: linear-gradient(180deg,#f8f4ec 0%,#ede5cc 100%);
+      border: 1.5px solid rgba(180,155,90,0.7);
+      border-radius: 999px;
+      padding: clamp(6px,0.8vw,10px) clamp(20px,3vw,44px);
+      cursor: pointer;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.55);
+      transition: transform 0.15s, filter 0.15s, box-shadow 0.15s;
+      min-width: clamp(120px,14vw,200px);
+    }
+    .wish-btn:hover { transform:scale(1.04); filter:brightness(1.06); box-shadow:0 5px 20px rgba(0,0,0,0.4),0 0 14px rgba(200,170,80,0.3); }
+    .wish-btn:active { transform:scale(0.97); }
+
+    .wish-btn-top img  { height: clamp(13px,1.5vw,19px); object-fit:contain; mix-blend-mode:multiply; opacity:0.85; }
+    .wish-btn-bottom {
+      display: flex; align-items: center; gap: 5px;
+    }
+    .wish-btn-bottom img.fate-icon { width: clamp(16px,2vw,24px); height: auto; object-fit:contain; }
+    .wish-btn-bottom img.cost-text { height: clamp(10px,1.2vw,15px); object-fit:contain; mix-blend-mode:multiply; opacity:0.8; }
+
+    #video-overlay {
+      position: fixed; inset: 0; z-index: 100;
+      background: #000;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+    #video-overlay.active { opacity:1; pointer-events:all; }
+    #wish-video { width:100%; height:100%; object-fit:contain; }
+    #skip-btn {
+      position: absolute; bottom: 30px; right: 30px;
+      background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.7); font-family: Georgia,serif; font-size:14px;
+      padding: 8px 20px; border-radius: 999px; cursor: pointer; transition: background 0.2s;
+    }
+    #skip-btn:hover { background:rgba(0,0,0,0.8); }
+
+    #results-overlay {
+      position: fixed; inset: 0; z-index: 99;
+      background: rgba(5,12,40,0.97);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 20px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+    #results-overlay.active { opacity:1; pointer-events:all; }
+
+    .results-title {
+      font-family: Georgia,serif; font-size:clamp(16px,2.5vw,28px);
+      color:#e8d080; letter-spacing:0.1em; text-transform:uppercase;
+      text-shadow:0 0 20px rgba(230,190,80,0.5);
+    }
+    .results-row {
+      display:flex; align-items:flex-end; justify-content:center;
+      gap: clamp(6px,1.2vw,16px); flex-wrap:wrap;
+      max-width:920px; padding:0 16px;
+    }
+    .result-card {
+      display:flex; flex-direction:column; align-items:center; gap:6px;
+      animation:cardReveal 0.55s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    @keyframes cardReveal { from{opacity:0;transform:translateY(28px) scale(0.85)} to{opacity:1;transform:translateY(0) scale(1)} }
+
+    .result-img-wrap {
+      width:clamp(68px,9.5vw,105px); aspect-ratio:3/4;
+      border-radius:8px; overflow:hidden; border:2px solid transparent;
+    }
+    .result-img-wrap.s5 { border-color:#ffd700; box-shadow:0 0 18px rgba(255,200,0,0.55),0 0 36px rgba(255,180,0,0.2); }
+    .result-img-wrap.s4 { border-color:#b57aff; box-shadow:0 0 12px rgba(150,80,255,0.4); }
+    .result-img-wrap.s3 { border-color:#4a90d9; box-shadow:0 0 10px rgba(70,130,220,0.35); }
+    .result-img-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+
+    .card-placeholder {
+      width:100%; height:100%; display:flex;
+      flex-direction:column; align-items:center; justify-content:center;
+      gap:4px; font-size:10px; text-align:center; padding:6px;
+    }
+    .s5 .card-placeholder { background:linear-gradient(160deg,#3a2800,#7a5500); color:#ffd700; }
+    .s4 .card-placeholder { background:linear-gradient(160deg,#1e0d40,#4a2080); color:#c89fff; }
+    .s3 .card-placeholder { background:linear-gradient(160deg,#0d1a3a,#1a3a70); color:#80b0ff; }
+
+    .result-stars { display:flex; gap:2px; }
+    .result-stars span { font-size:11px; }
+    .result-card.rarity5 .result-stars span { color:#ffd700; }
+    .result-card.rarity4 .result-stars span { color:#c89fff; }
+    .result-card.rarity3 .result-stars span { color:#80b0ff; }
+    .result-item-name {
+      font-family:Georgia,serif; font-size:clamp(8px,0.9vw,11px);
+      color:rgba(220,200,160,0.85); text-align:center;
+      max-width:clamp(68px,9.5vw,105px);
+    }
+
+    .results-close-btn {
+      background:linear-gradient(180deg,#f5f0e8 0%,#d4c9a8 100%);
+      border:2px solid rgba(200,180,120,0.8); border-radius:999px;
+      padding:10px 40px; font-family:Georgia,serif; font-size:15px;
+      color:#5a4820; font-weight:600; cursor:pointer;
+      box-shadow:0 4px 14px rgba(0,0,0,0.4); transition:transform 0.15s,filter 0.15s;
+    }
+    .results-close-btn:hover { transform:scale(1.04); filter:brightness(1.06); }
+  </style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+
+<div class="page" id="page1">
+  <div class="card">
+    <div class="particle" style="left:10%; top:90%; animation-duration:12s;"></div>
+    <div class="particle" style="left:25%; top:95%; animation-duration:16s;"></div>
+    <div class="particle" style="left:40%; top:92%; animation-duration:10s;"></div>
+    <div class="particle" style="left:60%; top:98%; animation-duration:14s;"></div>
+    <div class="particle" style="left:75%; top:93%; animation-duration:18s;"></div>
+    <div class="particle" style="left:90%; top:97%; animation-duration:11s;"></div>
+    <img class="text-kashundi" src="text-kashundiii.png" alt="Kashundiii" />
+    <img class="text-hb" src="text-happy-birthday.png" alt="Happy Birthday" />
+
+    <div class="gem-wrap" id="gemWrap">
+      <img class="gem-icon" src="icon-primogem.png" alt="Star gem" />
+    </div>
+
+    <img class="text-waiting" src="text-theres-something-waiting-for-you.png" alt="There's something waiting for you!" />
+
+    <button class="btn-wish" onclick="goToPage2()">
+      <div class="btn-wish-inner">
+        <img class="btn-wish-text" src="text-wish-now.png" alt="Wish Now!" />
+      </div>
+    </button>
+  </div>
+</div>
+
+<div class="page hidden" id="page2">
+  <div class="wish-outer">
+
+    <div class="wish-scene-bg"></div>
+
+    <div class="wish-topbar">
+      <div class="banner-tab">
+        <img src="icon-cake.png" alt="Birthday cake" />
+      </div>
+      <div class="currency-cluster">
+    
+        <div class="currency-pill">
+          <img class="pill-icon" src="icon-page2-primogem.png" alt="Primogem" />
+          <img class="pill-text" src="text-210504.png" alt="210504" />
+          <img class="pill-plus" src="icon-plus-button.png" alt="+" />
+        </div>
+        <div class="currency-pill">
+          <img class="pill-icon" src="icon-intertwined-fate.png" alt="Intertwined Fate" />
+          <img class="pill-inf" src="text-infinity.png" alt="∞" />
+        </div>
+      </div>
+    </div>
+
+    <div class="wish-content">
+      <div class="wish-content-bg"></div>
+
+      <div class="wish-left">
+        <div class="event-pill">
+          <img src="text-birthday-event-wish.png" alt="Birthday Event Wish" />
+        </div>
+
+        <div class="banner-title-text">
+          <img src="text-end-to-all.png" alt="End to all" />
+        </div>
+
+        <div class="banner-subtitle-text">
+          <img src="text-showerheads.png" alt="Showerheads" />
+        </div>
+
+        <div class="prob-label">
+          <img src="text-probability-increased.png" alt="Probability increased!" />
+        </div>
+
+        <div class="info-box">
+          <img src="text-every-10-wishes.png" alt="Every 10 wishes is guaranteed to include at least one 4-star or higher item." />
+        </div>
+      </div>
+
+      <div class="wish-right">
+        <div class="banner-art-wrap">
+
+          <img class="banner-art-img" src="icon-cake.png" alt="Banner art"
+               onerror="this.style.display='none'; document.getElementById('artPlaceholder').style.display='flex';" />
+          <div id="artPlaceholder" class="art-placeholder" style="display:none;">
+            🎨<br/><strong>Add your banner art here</strong><br/>
+            <span>src="item-5star-present.png"</span>
+          </div>
+
+          <div class="nameplate">
+            <img class="nameplate-name" src="text-happy-birthday-babieee.png" alt="Happy Birthday Babieee" />
+            <div class="stars-row">
+              <img src="icon-star.png" alt="★" />
+              <img src="icon-star.png" alt="★" />
+              <img src="icon-star.png" alt="★" />
+              <img src="icon-star.png" alt="★" />
+              <img src="icon-star.png" alt="★" />
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="wish-buttons">
+      <button class="wish-btn" onclick="doWish(1)">
+        <div class="wish-btn-top">
+          <img src="text-wishx1.png" alt="Wish ×1" />
+        </div>
+        <div class="wish-btn-bottom">
+          <img class="fate-icon" src="icon-intertwined-fate.png" alt="" />
+          <img class="cost-text" src="text-x1.png" alt="×1" />
+        </div>
+      </button>
+
+      <button class="wish-btn" onclick="doWish(10)">
+        <div class="wish-btn-top">
+          <img src="text-wishx10.png" alt="Wish ×10" />
+        </div>
+        <div class="wish-btn-bottom">
+          <img class="fate-icon" src="icon-intertwined-fate.png" alt="" />
+          <img class="cost-text" src="text-x10.png" alt="×10" />
+        </div>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<div id="video-overlay">
+  <video id="wish-video" playsinline></video>
+  <button id="skip-btn" onclick="skipVideo()">Skip ▶</button>
+</div>
+
+
+<script>
+  let pity = 0;
+  let pendingCount = 0;
+
+  const ITEMS = {
+    star5: { rarity:5, name:"Your Birthday Present 🎁", img:"item-5star-present.png" },
+    star4: { rarity:4, name:"Us Together 💕",           img:"item-4star-couple.png"  },
+    star3: { rarity:3, name:"You 🌸",                   img:"item-3star-solo.png"    }
+  };
+
+  const VIDEOS = { 1:"video-1wish.mp4", 10:"video-10wish.mp4" };
+  function roll() {
+    pity++;
+    const r = Math.random();
+    if (pity >= 90 || r < 0.006) { pity = 0; return { ...ITEMS.star5 }; }
+    if (pity % 10 === 0 || r < 0.057) return { ...ITEMS.star4 };
+    return { ...ITEMS.star3 };
+  }
+
+  function doWish(count) {
+    pendingCount = count;
+    playVideo(count);
+  }
+
+  function playVideo(count) {
+    const overlay = document.getElementById('video-overlay');
+    const video   = document.getElementById('wish-video');
+    video.src = VIDEOS[count] || VIDEOS[1];
+    overlay.classList.add('active');
+    video.play().catch(() => skipVideo());
+    video.onended = () => { overlay.classList.remove('active'); showResults(pendingCount); };
+  }
+
+  function skipVideo() {
+    const overlay = document.getElementById('video-overlay');
+    document.getElementById('wish-video').pause();
+    overlay.classList.remove('active');
+    showResults(pendingCount);
+  }
+
+  function showResults(count) {
+    const items = [];
+    if (count === 10) {
+      items.push({ ...ITEMS.star5 });
+      for (let i = 1; i < 10; i++) {
+        items.push(Math.random() < 0.22 ? { ...ITEMS.star4 } : { ...ITEMS.star3 });
+      }
+      const fiveStar = items.splice(0,1)[0];
+      items.sort(() => Math.random()-0.5);
+      items.push(fiveStar);
+    } else {
+      items.push(roll());
+    }
+
+    const row = document.getElementById('resultsRow');
+    row.innerHTML = '';
+    items.forEach((item, i) => {
+      const rc = `rarity${item.rarity}`;
+      const bc = `s${item.rarity}`;
+      const stars = '★'.repeat(item.rarity);
+      const card = document.createElement('div');
+      card.className = `result-card ${rc}`;
+      card.style.animationDelay = `${i*0.07}s`;
+      card.innerHTML = `
+        <div class="result-img-wrap ${bc}">
+          <img src="${item.img}" alt="${item.name}"
+               onerror="this.parentElement.innerHTML='<div class=card-placeholder>${item.rarity===5?'🎁':item.rarity===4?'💕':'🌸'}<br/>${item.name}</div>';" />
+        </div>
+        <div class="result-stars">${[...stars].map(s=>`<span>${s}</span>`).join('')}</div>
+        <div class="result-item-name">${item.name}</div>`;
+      row.appendChild(card);
+    });
+
+    document.getElementById('results-overlay').classList.add('active');
+  }
+
+  function closeResults() {
+    document.getElementById('results-overlay').classList.remove('active');
+  }
+
+  function goToPage2() {
+    document.getElementById('page1').classList.add('hidden');
+    document.getElementById('page2').classList.remove('hidden');
+  }
+  function goToPage1() {
+    document.getElementById('page2').classList.add('hidden');
+    document.getElementById('page1').classList.remove('hidden');
+  }
+
+  const gw = document.getElementById('gemWrap');
+  for (let i=0;i<8;i++){
+    const s=document.createElement('div'); s.className='sparkle';
+    const angle=(i/8)*360, dist=28+Math.random()*18;
+    s.style.setProperty('--tx',`${Math.cos(angle*Math.PI/180)*dist}px`);
+    s.style.setProperty('--ty',`${Math.sin(angle*Math.PI/180)*dist}px`);
+    s.style.left='50%'; s.style.top='50%';
+    s.style.animationDelay=`${i*0.22}s`;
+    gw.appendChild(s);
+  }
+</script>
+</body>
+</html>

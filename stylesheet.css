@@ -1,0 +1,129 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#090b14;
+  color:white;
+  font-family:sans-serif;
+  overflow:hidden;
+}
+
+.container{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.title{
+  font-size:3rem;
+  margin-bottom:30px;
+}
+
+button{
+  padding:15px 35px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(45deg,#5d8bff,#9f5fff);
+  color:white;
+  font-size:1.2rem;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+.hidden{
+  display:none;
+}
+
+.flash{
+  position:fixed;
+  inset:0;
+  background:white;
+  opacity:0;
+  pointer-events:none;
+}
+
+.flash.active{
+  animation:flashAnim 0.7s ease;
+}
+
+@keyframes flashAnim{
+  0%{opacity:0;}
+  50%{opacity:1;}
+  100%{opacity:0;}
+}
+
+#cardsContainer{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+  padding:40px;
+}
+
+.card{
+  width:120px;
+  height:200px;
+  border-radius:20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:2rem;
+  font-weight:bold;
+  transform:scale(0);
+  opacity:0;
+}
+
+.card.show{
+  animation:cardReveal 0.5s forwards;
+}
+
+@keyframes cardReveal{
+  0%{
+    transform:scale(0.2) rotateY(90deg);
+    opacity:0;
+  }
+
+  100%{
+    transform:scale(1) rotateY(0deg);
+    opacity:1;
+  }
+}
+
+/* RARITIES */
+
+.three{
+  background:linear-gradient(135deg,#3a7bd5,#00d2ff);
+  box-shadow:0 0 20px #00d2ff;
+}
+
+.four{
+  background:linear-gradient(135deg,#8e2de2,#c471ed);
+  box-shadow:0 0 25px #c471ed;
+}
+
+.five{
+  background:linear-gradient(135deg,#f7971e,#ffd200);
+  box-shadow:0 0 35px gold;
+  animation:pulse 1s infinite alternate;
+}
+
+@keyframes pulse{
+  from{
+    transform:scale(1);
+  }
+  to{
+    transform:scale(1.05);
+  }
+}
